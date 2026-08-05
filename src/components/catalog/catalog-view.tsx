@@ -15,7 +15,8 @@ export function CatalogView({ initialCategory, initialBrand }: { initialCategory
   const scopedCategories = useMemo(() => initialCategory === "Roupas" ? ["Camisetas","Moletons","Calças","Bermudas"] : initialCategory === "Acessórios" ? ["Bonés","Acessórios"] : initialCategory ? [initialCategory] : categories, [initialCategory]);
   const items = useMemo(() => {
     const filtered = products.filter((p) => scopedCategories.includes(p.category) && (!category || slug(p.category) === slug(category)) && (!brand || slug(p.brand) === slug(brand)) && (!onlyStock || p.stock > 0) && (!offers || p.oldPrice) && (!news || p.isNew));
-    return [...filtered].sort((a,b) => sort === "menor" ? a.price-b.price : sort === "maior" ? b.price-a.price : sort === "recentes" ? Number(b.isNew)-Number(a.isNew) : b.sold-a.sold);
+    const sorted = [...filtered].sort((a,b) => sort === "menor" ? a.price-b.price : sort === "maior" ? b.price-a.price : sort === "recentes" ? Number(b.isNew)-Number(a.isNew) : b.sold-a.sold);
+    return sorted.sort((a, b) => a.id === "20" ? 1 : b.id === "20" ? -1 : 0);
   }, [category,brand,onlyStock,offers,news,sort,scopedCategories]);
   const clear = () => { setCategory("");setBrand("");setOnlyStock(false); };
   return <div className="catalog-page"><div className="page-hero"><span className="eyebrow">CURADORIA IMPACT</span><h1>{initialCategory || initialBrand || (offers ? "SALE" : news ? "NOVOS DROPS" : "LOJA")}</h1><p>Produtos demonstrativos organizados por departamento. Refine a seleção por tipo, marca e disponibilidade.</p><nav className="catalog-shortcuts" aria-label="Departamentos"><Link className={initialCategory === "Roupas" ? "active" : ""} href="/categoria/roupas">ROUPAS</Link><Link className={initialCategory === "Tênis" ? "active" : ""} href="/categoria/tenis">TÊNIS</Link><Link className={initialCategory === "Acessórios" ? "active" : ""} href="/categoria/acessorios">ACESSÓRIOS</Link><Link href="/loja">VER TUDO</Link></nav></div>
