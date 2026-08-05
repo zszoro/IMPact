@@ -1,0 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+export const metadata={title:"Sobre a Impact"};
+export default function AboutPage(){return <div className="about-page"><section><Image src="https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?auto=format&fit=crop&w=1800&q=90" alt="Skatista em ambiente urbano" fill priority sizes="100vw"/><div><span className="eyebrow">SOBRE A IMPACT</span><h1>A RUA<br/>MUDA TUDO.</h1></div></section><article><span>MANIFESTO / 2026</span><div><h2>NÃO SOMOS<br/>APENAS O QUE<br/><i>VESTIMOS.</i></h2><p>A IMPACT nasce da vontade de aproximar curadoria, cultura urbana e atendimento humano. Este texto é uma proposta institucional demonstrativa e deve ser revisado com a história real da marca antes da publicação.</p><p>Skate, música e cidade não aparecem aqui como decoração: são o ponto de partida para selecionar produtos com identidade, qualidade e espaço para expressão.</p><Link className="button dark" href="/loja">CONHECER A CURADORIA <ArrowRight/></Link></div></article></div>}
