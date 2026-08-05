@@ -1,6 +1,14 @@
-"use client";
-import Link from "next/link";
-import { Package } from "lucide-react";
-import { money } from "@/data/products";
-import { useShop } from "@/store/shop-store";
-export default function AccountPage(){const{orders}=useShop();return <div className="standard-page account-page"><div className="page-hero"><span className="eyebrow">MINHA IMPACT</span><h1>SEUS PEDIDOS</h1><p>Pedidos demonstrativos salvos apenas neste dispositivo.</p></div>{orders.length?<div className="orders">{orders.map(o=><article key={o.id}><Package/><div><span>{o.id}</span><h3>{o.items.length} itens · {new Date(o.createdAt).toLocaleDateString("pt-BR")}</h3></div><b>{o.status}</b><strong>{money(o.total)}</strong></article>)}</div>:<div className="empty"><Package/><h3>Nenhum pedido por aqui.</h3><p>Quando você concluir o checkout demo, o pedido aparecerá aqui.</p><Link className="button dark" href="/loja">COMEÇAR A COMPRAR</Link></div>}</div>}
+import { UserButton } from "@clerk/nextjs";
+import { currentUser } from "@clerk/nextjs/server";
+import { AccountOrders } from "@/components/account/account-orders";
+
+export default async function AccountPage() {
+  const user = await currentUser();
+  const name = user?.firstName || user?.username || "skatista";
+  const email = user?.primaryEmailAddress?.emailAddress;
+  return <div className="standard-page account-page">
+    <div className="page-hero account-hero"><div><span className="eyebrow">MINHA IMPACT</span><h1>OLÁ, {name.toUpperCase()}.</h1><p>{email} · Sua conta e seus pedidos estão protegidos.</p></div><div className="account-avatar"><UserButton showName appearance={{ variables: { colorPrimary: "#080808" } }}/><small>CLIQUE PARA GERENCIAR OU SAIR</small></div></div>
+    <section className="account-orders-head"><span className="eyebrow">HISTÓRICO</span><h2>SEUS PEDIDOS</h2></section>
+    <AccountOrders/>
+  </div>;
+}

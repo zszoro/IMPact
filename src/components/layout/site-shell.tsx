@@ -3,6 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { Show, UserButton } from "@clerk/nextjs";
+import { usePathname } from "next/navigation";
 import { Heart, Menu, Search, ShoppingBag, User, X, Minus, Plus, Trash2, ArrowRight, MessageCircle } from "lucide-react";
 import { products, money } from "@/data/products";
 import { useShop } from "@/store/shop-store";
@@ -14,10 +16,12 @@ const nav = [
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const shop = useShop();
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [compact, setCompact] = useState(false);
   useEffect(() => { const onScroll = () => setCompact(window.scrollY > 36); window.addEventListener("scroll", onScroll, { passive: true }); return () => window.removeEventListener("scroll", onScroll); }, []);
   useEffect(() => { const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { shop.setCartOpen(false); shop.setSearchOpen(false); setMobileOpen(false); } }; window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey); }, [shop]);
+  if (pathname.startsWith("/sign-in") || pathname.startsWith("/sign-up")) return <main className="auth-only">{children}</main>;
   return <>
     <div className="demo-bar">CATÁLOGO DEMONSTRATIVO — produtos, estoque, frete e pagamento ainda não representam operação real</div>
     <div className="ticker"><div>FRETE GRÁTIS ACIMA DE R$ 399&nbsp;&nbsp;•&nbsp;&nbsp; ATÉ 10X SEM JUROS&nbsp;&nbsp;•&nbsp;&nbsp; 5% OFF NO PIX&nbsp;&nbsp;•&nbsp;&nbsp; TROCA FÁCIL EM 30 DIAS&nbsp;&nbsp;•&nbsp;&nbsp; FRETE GRÁTIS ACIMA DE R$ 399</div></div>
@@ -27,14 +31,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <nav className="desktop-nav" aria-label="Navegação principal">{nav.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}</nav>
       <div className="header-actions">
         <button className="icon-button" onClick={() => shop.setSearchOpen(true)} aria-label="Pesquisar"><Search /></button>
-        <Link className="icon-button desktop-icon" href="/conta" aria-label="Minha conta"><User /></Link>
+        <Show when="signed-out"><Link className="icon-button desktop-icon" href="/sign-in" aria-label="Entrar na minha conta"><User /></Link></Show>
+        <Show when="signed-in"><div className="header-user desktop-icon"><UserButton/></div></Show>
         <Link className="icon-button desktop-icon" href="/favoritos" aria-label="Favoritos"><Heart /></Link>
         <button className="icon-button bag-button" onClick={() => shop.setCartOpen(true)} aria-label={`Carrinho com ${shop.cartCount} itens`}><ShoppingBag />{shop.cartCount > 0 && <b>{shop.cartCount}</b>}</button>
       </div>
     </header>
     <main>{children}</main>
     <Footer />
-    {mobileOpen && <div className="overlay" onMouseDown={(e) => e.currentTarget === e.target && setMobileOpen(false)}><aside className="mobile-menu"><button className="close-button" onClick={() => setMobileOpen(false)} aria-label="Fechar menu"><X /></button><div className="logo">IMPACT<span>.</span></div>{nav.map(([label, href]) => <Link key={label} href={href} onClick={() => setMobileOpen(false)}>{label}<ArrowRight /></Link>)}</aside></div>}
+    {mobileOpen && <div className="overlay" onMouseDown={(e) => e.currentTarget === e.target && setMobileOpen(false)}><aside className="mobile-menu"><button className="close-button" onClick={() => setMobileOpen(false)} aria-label="Fechar menu"><X /></button><div className="logo">IMPACT<span>.</span></div><Show when="signed-out"><Link href="/sign-in" onClick={() => setMobileOpen(false)}>ENTRAR <ArrowRight/></Link></Show><Show when="signed-in"><Link href="/conta" onClick={() => setMobileOpen(false)}>MINHA CONTA <ArrowRight/></Link></Show>{nav.map(([label, href]) => <Link key={label} href={href} onClick={() => setMobileOpen(false)}>{label}<ArrowRight /></Link>)}</aside></div>}
     {shop.cartOpen && <CartDrawer />}
     {shop.searchOpen && <SearchPanel />}
     {shop.toast && <div className="toast" role="status">{shop.toast.message}</div>}

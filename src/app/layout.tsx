@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
+import { ptBR } from "@clerk/localizations";
 import { Archivo, Bebas_Neue } from "next/font/google";
 import "./globals.css";
 import { ShopProvider } from "@/store/shop-store";
@@ -26,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="pt-BR"
       className={`${archivo.variable} ${display.variable} h-full antialiased`}
     >
-      <body><ShopProvider><SiteShell>{children}</SiteShell></ShopProvider></body>
+      <body><ClerkProvider dynamic localization={ptBR} signInUrl="/sign-in" signUpUrl="/sign-up"><ShopProvider><SiteShell>{children}</SiteShell></ShopProvider></ClerkProvider></body>
     </html>
   );
 }
