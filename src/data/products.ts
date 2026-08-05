@@ -1,16 +1,16 @@
 import type { Product } from "@/types";
 
 const photos = {
-  tee: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
-  tee2: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=85",
-  hoodie: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
-  pants: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85",
-  street: "https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&w=900&q=85",
-  shoe: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85",
-  shoe2: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
-  shoe3: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=900&q=85",
-  cap: "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=900&q=85",
-  editorial: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
+  tee: "/images/impact/category-clothing.png",
+  tee2: "/images/impact/category-clothing.png",
+  hoodie: "/images/impact/category-clothing.png",
+  pants: "/images/impact/category-clothing.png",
+  street: "/images/impact/hero-skate.png",
+  shoe: "/images/impact/category-footwear.png",
+  shoe2: "/images/impact/category-footwear.png",
+  shoe3: "/images/impact/category-footwear.png",
+  cap: "/images/impact/category-accessories.png",
+  editorial: "/images/impact/category-accessories.png",
 };
 
 const base = (id: number, name: string, brand: string, category: string, price: number, image: string, extra: Partial<Product> = {}): Product => ({

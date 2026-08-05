@@ -18,7 +18,7 @@ export function ProductCard({ product }: { product: Product }) {
         <button className={`favorite ${shop.favorites.includes(product.id) ? "active" : ""}`} onClick={() => shop.toggleFavorite(product.id)} aria-label="Favoritar produto"><Heart/></button>
         <div className="card-actions"><button onClick={() => setQuick(true)}><Eye/> VISUALIZAR</button><button onClick={() => shop.addToCart(product)}><Plus/> ADICIONAR</button></div>
       </div>
-      <div className="product-info"><div><span>{product.brand}</span><small>★ {product.rating.toFixed(1)}</small></div><Link href={`/produto/${product.slug}`}>{product.name}</Link><div className="prices"><strong>{money(product.price)}</strong>{product.oldPrice && <del>{money(product.oldPrice)}</del>}</div><small>ou 6x de {money(Math.round(product.price / 6))} sem juros</small></div>
+      <div className="product-info"><div><span>{product.category} · {product.brand}</span><small>★ {product.rating.toFixed(1)}</small></div><Link href={`/produto/${product.slug}`}>{product.name}</Link><div className="prices"><strong>{money(product.price)}</strong>{product.oldPrice && <del>{money(product.oldPrice)}</del>}</div><small>ou 6x de {money(Math.round(product.price / 6))} sem juros</small></div>
     </article>
     {quick && <QuickView product={product} close={() => setQuick(false)}/>} 
   </>;

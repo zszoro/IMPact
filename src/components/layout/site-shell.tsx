@@ -8,8 +8,8 @@ import { products, money } from "@/data/products";
 import { useShop } from "@/store/shop-store";
 
 const nav = [
-  ["Início", "/"], ["Loja", "/loja"], ["Masculino", "/loja?genero=masculino"], ["Feminino", "/loja?genero=feminino"],
-  ["Tênis", "/categoria/tenis"], ["Roupas", "/loja?tipo=roupas"], ["Acessórios", "/categoria/acessorios"], ["Marcas", "/loja#marcas"], ["Ofertas", "/loja?ofertas=1"],
+  ["Novidades", "/loja?novos=1"], ["Roupas", "/categoria/roupas"], ["Tênis", "/categoria/tenis"],
+  ["Acessórios", "/categoria/acessorios"], ["Marcas", "/#marcas"], ["Sale", "/loja?ofertas=1"],
 ];
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
